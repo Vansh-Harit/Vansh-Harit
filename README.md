@@ -11,13 +11,13 @@
 <br />
 
 <div align="center">
-  <img src="assets/aura-stats.svg" alt="Engineering telemetry and language distribution" width="92%" />
+  <img src="assets/aura-stats.svg" alt="Mission-control engineering telemetry, 16-week commit velocity, and language distribution" width="92%" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="assets/tech-stack.svg" alt="Architecture and tech stack matrix" width="92%" />
+  <img src="assets/tech-stack.svg" alt="btop system stack monitor" width="92%" />
 </div>
 
 <br />
@@ -27,7 +27,7 @@
 - **[Inbox-Unite](https://github.com/Vansh-Harit/Inbox-Unite)** (`TypeScript`) — Unified inbox & multi-channel messaging system.
 - **[UPI-Fraud-Detection](https://github.com/Vansh-Harit/UPI-Fraud-Detection)** (`Python`) — Machine learning pipeline for real-time UPI transaction fraud detection.
 - **[pulse_triage](https://github.com/Vansh-Harit/pulse_triage)** (`Web / UI`) — Triage workflow interface and system diagnostics dashboard.
-- **[vanshharit](https://github.com/Vansh-Harit/vanshharit)** (`TypeScript`) — Personal engineering portfolio ([vanshharit.vercel.app](https://vanshharit.vercel.app/)).
+- **[vanshharit](https://github.com/Vansh-Harit/vanshharit)** (`TypeScript`) — Personal engineering portfolio ([vansh.vanshharit.workers.dev](https://vansh.vanshharit.workers.dev/)).
 
 <br />
 
@@ -43,6 +43,6 @@
 
 <div align="center">
   <a href="https://www.linkedin.com/in/vansh-harit-5590512b2"><img src="assets/btn-linkedin.svg" width="160" height="44" alt="LinkedIn" /></a>
-  <a href="https://vanshharit.vercel.app/"><img src="assets/btn-portfolio.svg" width="160" height="44" alt="Portfolio" /></a>
+  <a href="https://vansh.vanshharit.workers.dev/"><img src="assets/btn-portfolio.svg" width="160" height="44" alt="Portfolio" /></a>
   <a href="mailto:vanshharit@gmail.com"><img src="assets/btn-email.svg" width="160" height="44" alt="Email" /></a>
 </div>
