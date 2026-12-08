@@ -1,24 +1,33 @@
 <div align="center">
-  <img src="assets/vansh-banner.svg" alt="Vansh Harit — builder profile" width="100%" />
+  <img src="assets/vansh-banner.svg" alt="Vansh Harit — Full-Stack & AI Systems Engineer" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2500&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=founder-minded+builder;full-stack+%2B+ai+systems;building+useful+internet+products;quietly+building+Contestic" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=780&lines=full-stack+%2B+ai+systems+engineer;typescript+%C2%B7+python+%C2%B7+next.js+%C2%B7+node.js;shipping+production+web+%26+agentic+systems;open+to+software+engineering+roles" alt="Engineering focus typing animation" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="assets/aura-stats.svg" alt="Repositories, stars and commits" width="92%" />
+  <img src="assets/aura-stats.svg" alt="Engineering telemetry and language distribution" width="92%" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="assets/tech-stack.svg" alt="Tech stack" width="92%" />
+  <img src="assets/tech-stack.svg" alt="Architecture and tech stack matrix" width="92%" />
 </div>
+
+<br />
+
+### Featured Engineering Work
+
+- **[Inbox-Unite](https://github.com/Vansh-Harit/Inbox-Unite)** (`TypeScript`) — Unified inbox & multi-channel messaging system.
+- **[UPI-Fraud-Detection](https://github.com/Vansh-Harit/UPI-Fraud-Detection)** (`Python`) — Machine learning pipeline for real-time UPI transaction fraud detection.
+- **[pulse_triage](https://github.com/Vansh-Harit/pulse_triage)** (`Web / UI`) — Triage workflow interface and system diagnostics dashboard.
+- **[vanshharit](https://github.com/Vansh-Harit/vanshharit)** (`TypeScript`) — Personal engineering portfolio ([vanshharit.vercel.app](https://vanshharit.vercel.app/)).
 
 <br />
 
@@ -33,7 +42,7 @@
 <br />
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/vansh-harit-5590512b2"><img src="assets/btn-linkedin.svg" width="154" height="44" alt="LinkedIn" /></a>
-  <a href="https://vanshharit.vercel.app/"><img src="assets/btn-portfolio.svg" width="154" height="44" alt="Portfolio" /></a>
-  <a href="mailto:vanshharit@gmail.com"><img src="assets/btn-email.svg" width="154" height="44" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/vansh-harit-5590512b2"><img src="assets/btn-linkedin.svg" width="160" height="44" alt="LinkedIn" /></a>
+  <a href="https://vanshharit.vercel.app/"><img src="assets/btn-portfolio.svg" width="160" height="44" alt="Portfolio" /></a>
+  <a href="mailto:vanshharit@gmail.com"><img src="assets/btn-email.svg" width="160" height="44" alt="Email" /></a>
 </div>
