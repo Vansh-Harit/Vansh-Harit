@@ -25,6 +25,7 @@
 ### Featured Engineering Work
 
 - **[Inbox-Unite](https://github.com/Vansh-Harit/Inbox-Unite)** (`TypeScript`) — Unified inbox & multi-channel messaging system.
+- **[Contestic](https://github.com/Vansh-Harit/Contestic)** (`TypeScript`) — Full-stack competition platform for niche creator contests and freelancer submissions.
 - **[UPI-Fraud-Detection](https://github.com/Vansh-Harit/UPI-Fraud-Detection)** (`Python`) — Machine learning pipeline for real-time UPI transaction fraud detection.
 - **[Vansh](https://github.com/Vansh-Harit/Vansh)** (`TypeScript`) — Personal engineering portfolio ([vansh.vanshharit.workers.dev](https://vansh.vanshharit.workers.dev/)).
 
