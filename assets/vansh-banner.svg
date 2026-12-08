@@ -1,52 +1,75 @@
-<svg width="1400" height="360" viewBox="0 0 1400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="860" height="240" viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="360" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#020617"/>
-      <stop offset="0.52" stop-color="#0f172a"/>
-      <stop offset="1" stop-color="#111827"/>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.45" />
+    </pattern>
+    <linearGradient id="border" x1="0" y1="0" x2="860" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" />
+      <stop offset="0.5" stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#10B981" />
     </linearGradient>
-    <radialGradient id="cyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(185 90) rotate(44) scale(520 310)">
-      <stop stop-color="#22d3ee" stop-opacity="0.44"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="pink" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1160 270) rotate(145) scale(520 330)">
-      <stop stop-color="#a855f7" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent" x1="110" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22d3ee"/>
-      <stop offset="0.52" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#34d399"/>
+    <linearGradient id="scan" x1="-160" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+      <animateTransform attributeName="gradientTransform" type="translate" from="-160 0" to="1020 0" dur="5s" repeatCount="indefinite" />
     </linearGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC" />
+      <stop offset="0.65" stop-color="#E2E8F0" />
+      <stop offset="1" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="glowL" cx="16%" cy="28%" r="48%">
+      <stop stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowR" cx="84%" cy="76%" r="50%">
+      <stop stop-color="#8B5CF6" stop-opacity="0.24" />
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
     <style>
-      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-      @keyframes dash { to { stroke-dashoffset: -520; } }
-      .mono{font-family:JetBrains Mono,Consolas,monospace}
-      .sans{font-family:Inter,Segoe UI,Arial,sans-serif}
-      .orb{animation:float 5s ease-in-out infinite; transform-origin:center;}
-      .line{stroke-dasharray:10 16; animation:dash 20s linear infinite;}
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+      .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .sys { font-size: 11px; letter-spacing: 3px; fill: #64748B; font-weight: 700; }
+      .status { font-size: 11px; letter-spacing: 2.4px; fill: #10B981; font-weight: 700; }
+      .name { font-size: 46px; font-weight: 800; letter-spacing: -1px; fill: url(#titleGrad); }
+      .role { font-size: 15px; letter-spacing: 3.5px; fill: #22D3EE; font-weight: 700; }
+      .meta { font-size: 11.5px; letter-spacing: 2px; fill: #94A3B8; font-weight: 600; }
     </style>
   </defs>
 
-  <rect width="1400" height="360" rx="34" fill="url(#bg)"/>
-  <rect width="1400" height="360" rx="34" fill="url(#cyan)"/>
-  <rect width="1400" height="360" rx="34" fill="url(#pink)"/>
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="#05060B" />
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#grid)" />
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#glowL)" />
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#glowR)" />
+  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="#1E293B" />
+  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="url(#border)" stroke-width="1.2" opacity="0.38" />
+  <line x1="40" y1="2" x2="820" y2="2" stroke="url(#scan)" stroke-width="2" />
 
-  <circle cx="1160" cy="118" r="86" fill="#22d3ee" opacity="0.10" filter="url(#blur)"/>
-  <circle cx="1245" cy="222" r="102" fill="#8b5cf6" opacity="0.12" filter="url(#blur)"/>
-  <path class="line" d="M86 292 C272 180 431 245 594 132 C779 4 1016 95 1286 244" stroke="url(#accent)" stroke-width="2.5" opacity="0.36"/>
+  <!-- HUD Corner Reticles -->
+  <path d="M 22 36 L 22 22 L 36 22" fill="none" stroke="#22D3EE" stroke-width="1.5" opacity="0.7" />
+  <path d="M 838 36 L 838 22 L 824 22" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.7" />
+  <path d="M 22 204 L 22 218 L 36 218" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.7" />
+  <path d="M 838 204 L 838 218 L 824 218" fill="none" stroke="#10B981" stroke-width="1.5" opacity="0.7" />
 
-  <g class="orb">
-    <rect x="995" y="98" width="250" height="128" rx="26" fill="#020617" fill-opacity="0.64" stroke="#334155"/>
-    <text x="1025" y="144" fill="#22d3ee" class="mono" font-size="21">build</text>
-    <text x="1094" y="144" fill="#64748b" class="mono" font-size="21">/</text>
-    <text x="1120" y="144" fill="#a78bfa" class="mono" font-size="21">learn</text>
-    <text x="1025" y="184" fill="#cbd5e1" class="mono" font-size="21">ship useful things</text>
-  </g>
+  <!-- Top Telemetry Bar -->
+  <text x="44" y="46" class="mono sys">NODE // GITHUB.COM/VANSH-HARIT</text>
+  <rect x="628" y="29" width="188" height="24" rx="12" fill="#0B1220" stroke="#10B981" stroke-opacity="0.45" />
+  <circle cx="646" cy="41" r="4" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <text x="658" y="45" class="mono status">OPEN TO ROLES</text>
 
-  <text x="108" y="105" fill="#94a3b8" class="mono" font-size="23">FOUNDER-MINDED ENGINEER</text>
-  <text x="108" y="188" fill="#ffffff" class="sans" font-size="80" font-weight="860" letter-spacing="-3.2">Vansh Harit</text>
-  <rect x="110" y="216" width="580" height="5" rx="2.5" fill="url(#accent)"/>
-  <text x="110" y="276" fill="#cbd5e1" class="sans" font-size="32" font-weight="560">products · systems · ai workflows</text>
+  <!-- Primary Identity -->
+  <text x="44" y="116" class="sans name">VANSH HARIT</text>
+  <text x="46" y="148" class="mono role">FULL-STACK &amp; AI SYSTEMS ENGINEER</text>
+
+  <!-- Subtle Waveform Accent -->
+  <path d="M 650 132 L 680 132 L 692 112 L 706 150 L 720 120 L 734 140 L 746 132 L 814 132" fill="none" stroke="#22D3EE" stroke-width="1.5" opacity="0.55">
+    <animate attributeName="opacity" values="0.3;0.85;0.3" dur="3.4s" repeatCount="indefinite" />
+  </path>
+
+  <!-- Bottom Metadata Strip -->
+  <line x1="44" y1="176" x2="816" y2="176" stroke="#1E293B" stroke-width="1" />
+  <text x="44" y="202" class="mono meta">SYS.CORE // TYPESCRIPT · PYTHON · NEXT.JS · AGENTIC SYSTEMS</text>
 </svg>
