@@ -1,17 +1,67 @@
-<svg width="860" height="200" viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg">
+<svg width="860" height="240" viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="border" x1="0" y1="0" x2="860" y2="0"><stop stop-color="#22d3ee"/><stop offset="0.45" stop-color="#8b5cf6"/><stop offset="0.75" stop-color="#ec4899"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <linearGradient id="beam" x1="-80" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#22d3ee" stop-opacity="0"/><stop offset="0.22" stop-color="#22d3ee"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="0.82" stop-color="#ec4899"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></linearGradient>
-    <radialGradient id="g1" cx="18%" cy="82%" r="50%"><stop stop-color="#7c3aed" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="50%" cy="88%" r="58%"><stop stop-color="#2563eb" stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g3" cx="84%" cy="80%" r="48%"><stop stop-color="#f97316" stop-opacity=".25"/><stop offset="1" stop-opacity="0"/></radialGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <style>.mono{font-family:JetBrains Mono,Consolas,monospace}.num{font-size:38px;font-weight:900;letter-spacing:1px}.label{font-size:13px;letter-spacing:7px;fill:#94a3b8}.sep{stroke:#1f2937;stroke-width:1}</style>
+    <linearGradient id="border" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" />
+      <stop offset="0.5" stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="beam" x1="-120" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+      <animateTransform attributeName="gradientTransform" type="translate" from="-120 0" to="980 0" dur="4.5s" repeatCount="indefinite" />
+    </linearGradient>
+    <radialGradient id="g1" cx="15%" cy="30%" r="45%">
+      <stop stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g2" cx="85%" cy="70%" r="45%">
+      <stop stop-color="#8B5CF6" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <style>
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+      .hdr { font-size: 11px; letter-spacing: 3px; fill: #94A3B8; font-weight: 700; }
+      .badge { font-size: 10px; letter-spacing: 2px; fill: #22D3EE; font-weight: 700; }
+      .num { font-size: 36px; font-weight: 800; letter-spacing: 0.5px; }
+      .lbl { font-size: 11px; letter-spacing: 3px; fill: #94A3B8; font-weight: 600; }
+      .legend { font-size: 11px; fill: #CBD5E1; }
+      .sep { stroke: #1E293B; stroke-width: 1; }
+    </style>
   </defs>
-  <rect x="1" y="1" width="858" height="198" rx="20" fill="#05060b"/>
-  <rect x="1" y="1" width="858" height="198" rx="20" fill="url(#g1)"/><rect x="1" y="1" width="858" height="198" rx="20" fill="url(#g2)"/><rect x="1" y="1" width="858" height="198" rx="20" fill="url(#g3)"/>
-  <rect x="2" y="2" width="856" height="196" rx="19" fill="none" stroke="#1f2937"/>
-  <rect x="2" y="2" width="856" height="196" rx="19" fill="none" stroke="url(#border)" stroke-width="1.5" opacity=".32"/>
-  <line class="sep" x1="286" y1="42" x2="286" y2="158"/><line class="sep" x1="573" y1="42" x2="573" y2="158"/>
-  <g text-anchor="middle" class="mono"><text x="143" y="91" class="num" fill="#a78bfa">9</text><text x="143" y="122" class="label">REPOS</text><text x="430" y="91" class="num" fill="#60a5fa">1</text><text x="430" y="122" class="label">STAR</text><text x="716" y="91" class="num" fill="#fbbf24">61</text><text x="716" y="122" class="label">COMMITS</text></g>
+
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="#05060B" />
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#g1)" />
+  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#g2)" />
+  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="#1E293B" />
+  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="url(#border)" stroke-width="1.2" opacity="0.35" />
+  <line x1="38" y1="2" x2="822" y2="2" stroke="url(#beam)" stroke-width="2" />
+
+  <text x="38" y="34" class="mono hdr">ENGINEERING TELEMETRY</text>
+  <circle cx="672" cy="30" r="4" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
+  </circle>
+  <text x="684" y="34" class="mono badge">PUBLIC TELEMETRY</text>
+
+  <line class="sep" x1="224" y1="58" x2="224" y2="140" />
+  <line class="sep" x1="430" y1="58" x2="430" y2="140" />
+  <line class="sep" x1="636" y1="58" x2="636" y2="140" />
+
+  <g text-anchor="middle" class="mono">
+    <text x="121" y="100" class="num" fill="#22D3EE">10</text>
+    <text x="121" y="126" class="lbl">REPOSITORIES</text>
+
+    <text x="327" y="100" class="num" fill="#A78BFA">1</text>
+    <text x="327" y="126" class="lbl">STARS</text>
+
+    <text x="533" y="100" class="num" fill="#10B981">73</text>
+    <text x="533" y="126" class="lbl">COMMITS</text>
+
+    <text x="739" y="100" class="num" fill="#FBBF24">2</text>
+    <text x="739" y="126" class="lbl">PUBLIC PRs</text>
+  </g>
+
+  <text x="38" y="162" class="mono hdr">LANGUAGE DISTRIBUTION</text>
+  <rect x="38.0" y="172.0" width="606.3" height="8" rx="2" fill="#22D3EE" /><rect x="644.3" y="172.0" width="92.0" height="8" rx="2" fill="#8B5CF6" /><rect x="736.3" y="172.0" width="40.1" height="8" rx="2" fill="#10B981" /><rect x="776.4" y="172.0" width="29.9" height="8" rx="2" fill="#F59E0B" /><rect x="806.3" y="172.0" width="15.7" height="8" rx="2" fill="#EC4899" />
+  <circle cx="38" cy="204" r="4" fill="#22D3EE" /><text x="48" y="208" class="mono legend">TypeScript 77.1%</text><circle cx="194" cy="204" r="4" fill="#8B5CF6" /><text x="204" y="208" class="mono legend">Python 11.7%</text><circle cx="350" cy="204" r="4" fill="#10B981" /><text x="360" y="208" class="mono legend">PLpgSQL 5.1%</text><circle cx="506" cy="204" r="4" fill="#F59E0B" /><text x="516" y="208" class="mono legend">JavaScript 3.8%</text><circle cx="662" cy="204" r="4" fill="#EC4899" /><text x="672" y="208" class="mono legend">CSS 2.0%</text>
 </svg>
