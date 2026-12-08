@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh live engineering telemetry in assets/aura-stats.svg."""
+"""Refresh live Mission-Control telemetry in assets/aura-stats.svg."""
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import html
 import json
 import os
@@ -36,9 +37,13 @@ query($login: String!) {
       totalCommitContributions
       totalPullRequestContributions
       totalPullRequestReviewContributions
-      restrictedContributionsCount
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            contributionCount
+          }
+        }
       }
     }
   }
@@ -83,6 +88,24 @@ def compute_language_shares(
     ]
 
 
+def _bucket_weekly_commits(iso_dates: list[str], weeks: int = 16) -> list[int]:
+    """Bucket ISO-8601 commit timestamps into the last `weeks` weekly bins."""
+    now = datetime.now(timezone.utc)
+    buckets = [0] * weeks
+    for raw in iso_dates:
+        if not raw:
+            continue
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        age_days = (now - dt).days
+        if 0 <= age_days < weeks * 7:
+            idx = weeks - 1 - (age_days // 7)
+            buckets[idx] += 1
+    return buckets
+
+
 def fetch_graphql_stats(username: str, token: str) -> dict:
     """Query GraphQL contributionsCollection (includes private if PAT has repo scope)."""
     payload = _request_json(
@@ -102,9 +125,14 @@ def fetch_graphql_stats(username: str, token: str) -> dict:
             lang_bytes[name] = lang_bytes.get(name, 0) + int(edge.get("size", 0))
 
     cc = user["contributionsCollection"]
-    total_contribs = int(cc["contributionCalendar"]["totalContributions"])
+    cal = cc["contributionCalendar"]
+    total_contribs = int(cal["totalContributions"])
     prs = int(cc["totalPullRequestContributions"])
     reviews = int(cc["totalPullRequestReviewContributions"])
+    weekly = [
+        sum(int(d["contributionCount"]) for d in w.get("contributionDays", []))
+        for w in cal.get("weeks", [])[-16:]
+    ]
 
     return {
         "repos": int(user["repositories"]["totalCount"]),
@@ -114,6 +142,7 @@ def fetch_graphql_stats(username: str, token: str) -> dict:
         "secondary_value": prs + reviews,
         "mode": "FULL TELEMETRY",
         "languages": compute_language_shares(lang_bytes),
+        "weekly_commits": weekly,
     }
 
 
@@ -128,6 +157,7 @@ def fetch_public_stats(username: str, token: str | None = None) -> dict:
     stars = sum(int(r.get("stargazers_count", 0)) for r in owned)
 
     commit_count = 0
+    commit_dates: list[str] = []
     lang_bytes: dict[str, int] = {}
     for repo in owned:
         q_repo = urllib.parse.quote(repo["name"])
@@ -146,6 +176,13 @@ def fetch_public_stats(username: str, token: str | None = None) -> dict:
                 token=token,
             )
             commit_count += len(commits)
+            for c in commits:
+                date_str = (
+                    c.get("commit", {}).get("author", {}).get("date")
+                    or c.get("commit", {}).get("committer", {}).get("date")
+                )
+                if date_str:
+                    commit_dates.append(date_str)
             if len(commits) < 100:
                 break
             page += 1
@@ -164,6 +201,7 @@ def fetch_public_stats(username: str, token: str | None = None) -> dict:
         "secondary_value": pr_count,
         "mode": "PUBLIC TELEMETRY",
         "languages": compute_language_shares(lang_bytes),
+        "weekly_commits": _bucket_weekly_commits(commit_dates, weeks=16),
     }
 
 
@@ -181,19 +219,77 @@ def fetch_stats(
     return fetch_public_stats(username, github_token)
 
 
+def _render_gauge(cx: int, cy: int, value: int, label: str, color: str, cap: int) -> str:
+    r = 34
+    circ = 2 * 3.14159 * r
+    ratio = min(1.0, max(0.08, value / max(1, cap)))
+    dash = circ * ratio
+    return f'''  <g>
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#1E293B" stroke-width="5" />
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"
+      stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})">
+      <animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{dash:.1f} {circ:.1f}" dur="1.4s" fill="freeze" />
+    </circle>
+    <text x="{cx}" y="{cy + 7}" text-anchor="middle" class="mono num" fill="#F8FAFC">{value}</text>
+    <text x="{cx}" y="{cy + 56}" text-anchor="middle" class="mono lbl">{html.escape(label)}</text>
+  </g>'''
+
+
+def _render_sparkline(weekly: list[int]) -> str:
+    x0, y0, w, h = 38.0, 174.0, 784.0, 56.0
+    if not weekly:
+        return (
+            f'<line x1="{x0}" y1="{y0 + h}" x2="{x0 + w}" y2="{y0 + h}" stroke="#1E293B" stroke-width="1.5" />'
+            f'<text x="{x0}" y="{y0 + 34}" class="mono legend">AWAITING VELOCITY SAMPLES</text>'
+        )
+    peak = max(weekly) or 1
+    n = len(weekly)
+    step = w / max(1, n - 1)
+    pts: list[tuple[float, float]] = []
+    for i, val in enumerate(weekly):
+        px = x0 + i * step
+        py = y0 + h - (val / peak) * (h - 8)
+        pts.append((px, py))
+
+    poly_pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    area_pts = f"{x0:.1f},{y0 + h:.1f} " + poly_pts + f" {pts[-1][0]:.1f},{y0 + h:.1f}"
+    dots = "".join(
+        f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.5" fill="#22D3EE" />'
+        for px, py in pts[:-1]
+    )
+    lx, ly = pts[-1]
+    return f'''  <polygon points="{area_pts}" fill="url(#sparkArea)" />
+  <polyline points="{poly_pts}" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linejoin="round" />
+  {dots}
+  <circle cx="{lx:.1f}" cy="{ly:.1f}" r="4" fill="#10B981">
+    <animate attributeName="r" values="3.5;6;3.5" dur="2s" repeatCount="indefinite" />
+  </circle>'''
+
+
 def render_aura_stats_svg(stats: dict) -> str:
-    """Render the unified telemetry HUD SVG."""
+    """Render the Mission-Control Telemetry Console SVG."""
     repos = int(stats["repos"])
     stars = int(stats["stars"])
     commits = int(stats["commits"])
     sec_val = int(stats["secondary_value"])
-    sec_label = html.escape(str(stats["secondary_label"]))
+    sec_label = str(stats["secondary_label"])
     mode = html.escape(str(stats["mode"]))
     languages: list[tuple[str, float, str]] = stats.get("languages", [])
+    weekly: list[int] = stats.get("weekly_commits", [])
+
+    commit_label = "CONTRIBUTIONS" if mode == "FULL TELEMETRY" else "COMMITS"
+    gauges = "\n".join([
+        _render_gauge(121, 92, repos, "REPOSITORIES", "#22D3EE", 25),
+        _render_gauge(327, 92, stars, "STARS", "#A78BFA", 20),
+        _render_gauge(533, 92, commits, commit_label, "#10B981", max(100, commits)),
+        _render_gauge(739, 92, sec_val, sec_label, "#FBBF24", 20),
+    ])
+
+    spark = _render_sparkline(weekly)
 
     bar_width = 784.0
     bar_x = 38.0
-    bar_y = 172.0
+    bar_y = 264.0
     bar_segments: list[str] = []
     legend_items: list[str] = []
 
@@ -206,26 +302,24 @@ def render_aura_stats_svg(stats: dict) -> str:
             if idx == len(languages) - 1:
                 seg_w = max(0.0, (bar_x + bar_width) - cursor_x)
             bar_segments.append(
-                f'<rect x="{cursor_x:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" height="8" rx="2" fill="{color}" />'
+                f'<rect x="{cursor_x:.1f}" y="{bar_y:.1f}" width="{seg_w:.1f}" height="7" rx="2" fill="{color}" />'
             )
             cursor_x += seg_w
             safe_lang = html.escape(lang)
             legend_items.append(
-                f'<circle cx="{legend_x}" cy="204" r="4" fill="{color}" />'
-                f'<text x="{legend_x + 10}" y="208" class="mono legend">{safe_lang} {pct:.1f}%</text>'
+                f'<circle cx="{legend_x}" cy="292" r="4" fill="{color}" />'
+                f'<text x="{legend_x + 10}" y="296" class="mono legend">{safe_lang} {pct:.1f}%</text>'
             )
             legend_x += 156
     else:
         bar_segments.append(
-            f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_width:.1f}" height="8" rx="4" fill="#1F2937" />'
+            f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_width:.1f}" height="7" rx="3.5" fill="#1F2937" />'
         )
         legend_items.append(
-            '<text x="38" y="208" class="mono legend">NO LANGUAGE DATA</text>'
+            '<text x="38" y="296" class="mono legend">NO LANGUAGE DATA</text>'
         )
 
-    commit_label = "CONTRIBUTIONS" if mode == "FULL TELEMETRY" else "COMMITS"
-
-    return f'''<svg width="860" height="240" viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+    return f'''<svg width="860" height="320" viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="border" x1="0" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
       <stop stop-color="#22D3EE" />
@@ -238,11 +332,15 @@ def render_aura_stats_svg(stats: dict) -> str:
       <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
       <animateTransform attributeName="gradientTransform" type="translate" from="-120 0" to="980 0" dur="4.5s" repeatCount="indefinite" />
     </linearGradient>
-    <radialGradient id="g1" cx="15%" cy="30%" r="45%">
+    <linearGradient id="sparkArea" x1="0" y1="174" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.0" />
+    </linearGradient>
+    <radialGradient id="g1" cx="15%" cy="25%" r="45%">
       <stop stop-color="#22D3EE" stop-opacity="0.14" />
       <stop offset="1" stop-color="#22D3EE" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="g2" cx="85%" cy="70%" r="45%">
+    <radialGradient id="g2" cx="85%" cy="75%" r="45%">
       <stop stop-color="#8B5CF6" stop-opacity="0.16" />
       <stop offset="1" stop-color="#8B5CF6" stop-opacity="0" />
     </radialGradient>
@@ -250,45 +348,31 @@ def render_aura_stats_svg(stats: dict) -> str:
       .mono {{ font-family: "JetBrains Mono", Consolas, monospace; }}
       .hdr {{ font-size: 11px; letter-spacing: 3px; fill: #94A3B8; font-weight: 700; }}
       .badge {{ font-size: 10px; letter-spacing: 2px; fill: #22D3EE; font-weight: 700; }}
-      .num {{ font-size: 36px; font-weight: 800; letter-spacing: 0.5px; }}
-      .lbl {{ font-size: 11px; letter-spacing: 3px; fill: #94A3B8; font-weight: 600; }}
+      .num {{ font-size: 20px; font-weight: 800; }}
+      .lbl {{ font-size: 10px; letter-spacing: 2.5px; fill: #94A3B8; font-weight: 600; }}
       .legend {{ font-size: 11px; fill: #CBD5E1; }}
-      .sep {{ stroke: #1E293B; stroke-width: 1; }}
     </style>
   </defs>
 
-  <rect x="1" y="1" width="858" height="238" rx="18" fill="#05060B" />
-  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#g1)" />
-  <rect x="1" y="1" width="858" height="238" rx="18" fill="url(#g2)" />
-  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="#1E293B" />
-  <rect x="1.5" y="1.5" width="857" height="237" rx="17.5" fill="none" stroke="url(#border)" stroke-width="1.2" opacity="0.35" />
+  <rect x="1" y="1" width="858" height="318" rx="18" fill="#05060B" />
+  <rect x="1" y="1" width="858" height="318" rx="18" fill="url(#g1)" />
+  <rect x="1" y="1" width="858" height="318" rx="18" fill="url(#g2)" />
+  <rect x="1.5" y="1.5" width="857" height="317" rx="17.5" fill="none" stroke="#1E293B" />
+  <rect x="1.5" y="1.5" width="857" height="317" rx="17.5" fill="none" stroke="url(#border)" stroke-width="1.2" opacity="0.35" />
   <line x1="38" y1="2" x2="822" y2="2" stroke="url(#beam)" stroke-width="2" />
 
-  <text x="38" y="34" class="mono hdr">ENGINEERING TELEMETRY</text>
+  <text x="38" y="34" class="mono hdr">MISSION CONTROL // ENGINEERING TELEMETRY</text>
   <circle cx="672" cy="30" r="4" fill="#10B981">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" />
   </circle>
   <text x="684" y="34" class="mono badge">{mode}</text>
 
-  <line class="sep" x1="224" y1="58" x2="224" y2="140" />
-  <line class="sep" x1="430" y1="58" x2="430" y2="140" />
-  <line class="sep" x1="636" y1="58" x2="636" y2="140" />
+{gauges}
 
-  <g text-anchor="middle" class="mono">
-    <text x="121" y="100" class="num" fill="#22D3EE">{repos}</text>
-    <text x="121" y="126" class="lbl">REPOSITORIES</text>
+  <text x="38" y="164" class="mono hdr">16-WEEK COMMIT VELOCITY</text>
+{spark}
 
-    <text x="327" y="100" class="num" fill="#A78BFA">{stars}</text>
-    <text x="327" y="126" class="lbl">STARS</text>
-
-    <text x="533" y="100" class="num" fill="#10B981">{commits}</text>
-    <text x="533" y="126" class="lbl">{commit_label}</text>
-
-    <text x="739" y="100" class="num" fill="#FBBF24">{sec_val}</text>
-    <text x="739" y="126" class="lbl">{sec_label}</text>
-  </g>
-
-  <text x="38" y="162" class="mono hdr">LANGUAGE DISTRIBUTION</text>
+  <text x="38" y="254" class="mono hdr">LANGUAGE DISTRIBUTION</text>
   {"".join(bar_segments)}
   {"".join(legend_items)}
 </svg>
