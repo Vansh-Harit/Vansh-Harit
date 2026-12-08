@@ -26,8 +26,7 @@
 
 - **[Inbox-Unite](https://github.com/Vansh-Harit/Inbox-Unite)** (`TypeScript`) — Unified inbox & multi-channel messaging system.
 - **[UPI-Fraud-Detection](https://github.com/Vansh-Harit/UPI-Fraud-Detection)** (`Python`) — Machine learning pipeline for real-time UPI transaction fraud detection.
-- **[pulse_triage](https://github.com/Vansh-Harit/pulse_triage)** (`Web / UI`) — Triage workflow interface and system diagnostics dashboard.
-- **[vanshharit](https://github.com/Vansh-Harit/vanshharit)** (`TypeScript`) — Personal engineering portfolio ([vansh.vanshharit.workers.dev](https://vansh.vanshharit.workers.dev/)).
+- **[Vansh](https://github.com/Vansh-Harit/Vansh)** (`TypeScript`) — Personal engineering portfolio ([vansh.vanshharit.workers.dev](https://vansh.vanshharit.workers.dev/)).
 
 <br />
 
